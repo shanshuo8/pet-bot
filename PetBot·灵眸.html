@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>温暖宠物小窝 - 猫狗品种·零食·药品</title>
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --warm-peach: #FEF0E6;
+    --terracotta: #E07A5F;
+    --warm-orange: #F4A261;
+    --warm-yellow: #E9C46A;
+    --soft-green: #7FB069;
+    --brown: #5C4033;
+    --light-brown: #8B6F5E;
+    --card-shadow: 0 4px 20px rgba(92, 64, 51, 0.10);
+    --card-hover-shadow: 0 8px 30px rgba(92, 64, 51, 0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #F4A261 0%, #E07A5F 100%);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(224, 122, 95, 0.25);
+  }
+
+  .logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo span { font-size: 1.8rem; }
+
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 24px;
+    font-weight: 500;
+    transition: all 0.25s;
+    font-size: 0.95rem;
+  }
+  nav a:hover, nav a.active {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(6px);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    background: linear-gradient(180deg, #FEF0E6 0%, #FFF8F0 100%);
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    color: var(--terracotta);
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--light-brown);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .hero .paws {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+  }
+
+  /* ── Section ── */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--terracotta);
+    margin-bottom: 8px;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--light-brown);
+    margin-bottom: 36px;
+  }
+
+  /* ── Filter Tabs ── */
+  .filter-tabs {
+    display: flex; justify-content: center; gap: 10px; margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .filter-tab {
+    padding: 10px 24px;
+    border-radius: 24px;
+    border: 2px solid var(--warm-orange);
+    background: #fff;
+    color: var(--terracotta);
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.25s;
+  }
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+  }
+
+  /* ── Cards Grid ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-hover-shadow);
+  }
+
+  .card-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+  .card-img.dog-bg  { background: linear-gradient(135deg, #FFE8D6, #FFD4B8); }
+  .card-img.cat-bg  { background: linear-gradient(135deg, #FFE0E0, #FFCDD6); }
+  .card-img.snack-bg { background: linear-gradient(135deg, #FFF3D6, #FFE9A8); }
+  .card-img.med-bg  { background: linear-gradient(135deg, #E0F0E0, #C8E6C9); }
+
+  .card-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--terracotta);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .card-body { padding: 18px; }
+  .card-body h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--brown); }
+  .card-body .breed-en { font-size: 0.82rem; color: #B0A0A0; margin-bottom: 8px; }
+
+  .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+  }
+  .price small { font-size: 0.8rem; font-weight: 400; color: var(--light-brown); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--warm-peach);
+    color: var(--terracotta);
+    font-weight: 500;
+  }
+  .tag.green { background: #E8F5E9; color: #4A7C59; }
+
+  /* ── Snack & Med detail row ── */
+  .info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.88rem; color: var(--light-brown);
+    margin-top: 4px;
+  }
+  .info-row strong { color: var(--brown); }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    background: var(--brown);
+    color: #D4C4B0;
+    font-size: 0.88rem;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; flex-direction: column; gap: 10px; }
+    .hero h1 { font-size: 1.8rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="logo"><span>🐾</span>温暖宠物小窝</div>
+  <nav>
+    <a href="#dogs" class="active">🐶 狗狗</a>
+    <a href="#cats">🐱 猫猫</a>
+    <a href="#snacks">🍖 零食</a>
+    <a href="#meds">💊 药品</a>
+  </nav>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="paws">🐶 🐱 🐾</div>
+  <h1>找到你的小天使</h1>
+  <p>每一只毛孩子都值得最好的爱 — 精选犬猫品种、营养零食、健康药品，一站式温暖呵护</p>
+</div>
+
+<!-- ═══════════════ 狗狗 ═══════════════ -->
+<section id="dogs">
+  <h2 class="section-title">🐶 狗狗品种</h2>
+  <p class="section-subtitle">点击筛选按体型查看心仪犬种</p>
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all" data-group="dog">全部</button>
+    <button class="filter-tab" data-filter="small" data-group="dog">小型犬</button>
+    <button class="filter-tab" data-filter="medium" data-group="dog">中型犬</button>
+    <button class="filter-tab" data-filter="large" data-group="dog">大型犬</button>
+  </div>
+  <div class="cards-grid" id="dog-grid"></div>
+</section>
+
+<!-- ═══════════════ 猫猫 ═══════════════ -->
+<section id="cats">
+  <h2 class="section-title">🐱 猫猫品种</h2>
+  <p class="section-subtitle">点击筛选查看不同毛发长度的猫咪</p>
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all" data-group="cat">全部</button>
+    <button class="filter-tab" data-filter="shorthair" data-group="cat">短毛猫</button>
+    <button class="filter-tab" data-filter="longhair" data-group="cat">长毛猫</button>
+    <button class="filter-tab" data-filter="hairless" data-group="cat">无毛/特殊</button>
+  </div>
+  <div class="cards-grid" id="cat-grid"></div>
+</section>
+
+<!-- ═══════════════ 零食 ═══════════════ -->
+<section id="snacks">
+  <h2 class="section-title">🍖 宠物零食</h2>
+  <p class="section-subtitle">天然健康美味，主子们的最爱</p>
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all" data-group="snack">全部</button>
+    <button class="filter-tab" data-filter="dog-snack" data-group="snack">狗狗零食</button>
+    <button class="filter-tab" data-filter="cat-snack" data-group="snack">猫咪零食</button>
+    <button class="filter-tab" data-filter="both-snack" data-group="snack">通用零食</button>
+  </div>
+  <div class="cards-grid" id="snack-grid"></div>
+</section>
+
+<!-- ═══════════════ 药品 ═══════════════ -->
+<section id="meds">
+  <h2 class="section-title">💊 宠物药品 & 保健品</h2>
+  <p class="section-subtitle">守护毛孩子健康的必备品</p>
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all" data-group="med">全部</button>
+    <button class="filter-tab" data-filter="dog-med" data-group="med">狗狗药品</button>
+    <button class="filter-tab" data-filter="cat-med" data-group="med">猫咪药品</button>
+    <button class="filter-tab" data-filter="general-med" data-group="med">通用药品</button>
+  </div>
+  <div class="cards-grid" id="med-grid"></div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <p>🐾 温暖宠物小窝 — 用爱陪伴每一个毛孩子 &copy; 2026</p>
+</footer>
+
+<!-- ═══════════════ DATA & RENDER ═══════════════ -->
+<script>
+const dogs = [
+  { id:1, emoji:"🐕", name:"金毛寻回犬", en:"Golden Retriever", price:"2,500 - 8,000", size:"large", desc:"温顺友善，家庭伴侣首选", tags:["聪明","温顺","适合家庭"] },
+  { id:2, emoji:"🐕", name:"拉布拉多", en:"Labrador Retriever", price:"2,000 - 6,000", size:"large", desc:"活泼忠诚，导盲犬常用犬种", tags:["忠诚","活泼","智商高"] },
+  { id:3, emoji:"🐕", name:"柯基", en:"Pembroke Welsh Corgi", price:"3,000 - 10,000", size:"small", desc:"小短腿大可爱，女王最爱", tags:["活泼","聪明","短腿萌"] },
+  { id:4, emoji:"🐩", name:"泰迪/贵宾", en:"Poodle (Teddy)", price:"1,500 - 5,000", size:"small", desc:"不掉毛的小卷毛，城市首选", tags:["不掉毛","聪明","粘人"] },
+  { id:5, emoji:"🐺", name:"哈士奇", en:"Siberian Husky", price:"2,000 - 6,000", size:"large", desc:"表情帝，拆家小能手", tags:["精力旺盛","搞笑","需要运动"] },
+  { id:6, emoji:"🐕", name:"柴犬", en:"Shiba Inu", price:"5,000 - 15,000", size:"medium", desc:"独立倔强，网红表情包担当", tags:["独立","忠诚","爱干净"] },
+  { id:7, emoji:"🐕", name:"博美", en:"Pomeranian", price:"2,000 - 8,000", size:"small", desc:"毛茸茸的小团子，活泼粘人", tags:["小型","活泼","毛发蓬松"] },
+  { id:8, emoji:"🐶", name:"法国斗牛犬", en:"French Bulldog", price:"5,000 - 15,000", size:"small", desc:"呆萌大耳朵，城市新宠", tags:["温顺","安静","适合公寓"] },
+  { id:9, emoji:"🐕", name:"萨摩耶", en:"Samoyed", price:"3,000 - 8,000", size:"large", desc:"微笑天使，雪白的棉花糖", tags:["友善","白色","爱笑"] },
+  { id:10, emoji:"🐕", name:"边境牧羊犬", en:"Border Collie", price:"2,500 - 7,000", size:"medium", desc:"犬界智商第一，飞盘高手", tags:["智商第一","敏捷","需要运动"] },
+  { id:11, emoji:"🐕", name:"比熊", en:"Bichon Frise", price:"1,500 - 4,000", size:"small", desc:"棉花糖般的小白狗，活泼开朗", tags:["不掉毛","开朗","小型"] },
+  { id:12, emoji:"🐕", name:"德国牧羊犬", en:"German Shepherd", price:"3,000 - 8,000", size:"large", desc:"忠诚卫士，军警犬首选", tags:["忠诚","护主","智商高"] },
+];
+
+const cats = [
+  { id:1, emoji:"🐱", name:"英短", en:"British Shorthair", price:"2,000 - 8,000", coat:"shorthair", desc:"圆脸圆眼，呆萌蓝胖子", tags:["温顺","圆脸","安静"] },
+  { id:2, emoji:"🐱", name:"美短", en:"American Shorthair", price:"2,500 - 7,000", coat:"shorthair", desc:"活泼健康，虎斑纹经典", tags:["活泼","健康","虎斑"] },
+  { id:3, emoji:"🐱", name:"布偶猫", en:"Ragdoll", price:"5,000 - 15,000", coat:"longhair", desc:"猫界仙女，乖巧粘人如布偶", tags:["粘人","蓝眼","温顺"] },
+  { id:4, emoji:"🐱", name:"暹罗猫", en:"Siamese", price:"1,500 - 5,000", coat:"shorthair", desc:"猫界话痨，重点色小挖煤工", tags:["爱叫","粘人","重点色"] },
+  { id:5, emoji:"🐱", name:"波斯猫", en:"Persian", price:"3,000 - 10,000", coat:"longhair", desc:"扁脸贵族，长毛优雅", tags:["长毛","安静","优雅"] },
+  { id:6, emoji:"🐱", name:"缅因猫", en:"Maine Coon", price:"6,000 - 18,000", coat:"longhair", desc:"猫界巨人，温柔的大块头", tags:["大型","温柔","长毛"] },
+  { id:7, emoji:"🐱", name:"苏格兰折耳猫", en:"Scottish Fold", price:"3,000 - 8,000", coat:"shorthair", desc:"折耳萌物，安静小天使", tags:["折耳","安静","圆脸"] },
+  { id:8, emoji:"🐱", name:"橘猫", en:"Orange Tabby", price:"500 - 2,000", coat:"shorthair", desc:"十橘九胖，中华田园大橘", tags:["中华田园","爱吃","亲人"] },
+  { id:9, emoji:"🐱", name:"无毛猫", en:"Sphynx", price:"8,000 - 20,000", coat:"hairless", desc:"独特外表，粘人的小暖炉", tags:["无毛","粘人","独特"] },
+  { id:10, emoji:"🐱", name:"孟加拉豹猫", en:"Bengal", price:"5,000 - 15,000", coat:"shorthair", desc:"野性花纹，活力四射", tags:["豹纹","活泼","运动能力强"] },
+  { id:11, emoji:"🐱", name:"德文卷毛猫", en:"Devon Rex", price:"4,000 - 12,000", coat:"hairless", desc:"精灵耳小卷毛，机灵好动", tags:["卷毛","精灵耳","活泼"] },
+  { id:12, emoji:"🐱", name:"金吉拉", en:"Chinchilla", price:"2,500 - 8,000", coat:"longhair", desc:"绿眼银渐层，高贵小公主", tags:["长毛","绿眼","优雅"] },
+];
+
+const snacks = [
+  { id:1, emoji:"🦴", name:"鸡肉绕钙骨", en:"Chicken Calcium Bone", price:"¥35-68", for:"dog-snack", desc:"磨牙洁齿，补充钙质", tags:["磨牙","补钙","中小型犬"] },
+  { id:2, emoji:"🍗", name:"冻干鸡胸肉", en:"Freeze-Dried Chicken", price:"¥28-58", for:"both-snack", desc:"100%纯肉冻干，高蛋白低脂", tags:["纯肉","高蛋白","猫狗通用"] },
+  { id:3, emoji:"🐟", name:"三文鱼粒", en:"Salmon Bites", price:"¥32-65", for:"cat-snack", desc:"富含Omega-3，美毛护肤", tags:["美毛","Omega-3","猫咪最爱"] },
+  { id:4, emoji:"🥩", name:"牛肉条", en:"Beef Jerky Strips", price:"¥25-55", for:"dog-snack", desc:"风干牛肉，训练奖励必备", tags:["训练","高蛋白","耐嚼"] },
+  { id:5, emoji:"🧀", name:"芝士小方块", en:"Cheese Cubes", price:"¥18-38", for:"both-snack", desc:"奶香浓郁，补钙小零食", tags:["补钙","奶香","训练奖励"] },
+  { id:6, emoji:"🐠", name:"猫薄荷小鱼干", en:"Catnip Fish Treats", price:"¥15-30", for:"cat-snack", desc:"含猫薄荷，猫咪无法抗拒", tags:["猫薄荷","小鱼干","助消化"] },
+  { id:7, emoji:"🥕", name:"蔬菜磨牙棒", en:"Veggie Dental Sticks", price:"¥22-45", for:"dog-snack", desc:"蔬菜配方，清新口气", tags:["洁齿","蔬菜","低敏"] },
+  { id:8, emoji:"🍤", name:"磷虾冻干", en:"Freeze-Dried Krill", price:"¥38-72", for:"cat-snack", desc:"天然虾青素，增色美毛", tags:["美毛","虾青素","天然"] },
+  { id:9, emoji:"🦆", name:"鸭肉缠红薯", en:"Duck & Sweet Potato Wrap", price:"¥28-52", for:"dog-snack", desc:"鸭肉清火，红薯助消化", tags:["清火","助消化","低敏"] },
+  { id:10, emoji:"🥫", name:"营养猫条", en:"Creamy Cat Treat Tube", price:"¥8-18/支", for:"cat-snack", desc:"流质肉泥，互动喂食神器", tags:["互动","流质","多种口味"] },
+  { id:11, emoji:"🍪", name:"燕麦鸡肉饼干", en:"Oat Chicken Biscuits", price:"¥20-40", for:"both-snack", desc:"低敏配方，酥脆可口", tags:["低敏","酥脆","日常奖励"] },
+  { id:12, emoji:"🐑", name:"羊肺粒", en:"Lamb Lung Bites", price:"¥30-58", for:"dog-snack", desc:"天然谷饲羊，敏感肠胃首选", tags:["低敏","单一蛋白","易消化"] },
+];
+
+const meds = [
+  { id:1, emoji:"💊", name:"体内驱虫片", en:"Deworming Tablets", price:"¥45-128", for:"general-med", desc:"广谱驱除蛔虫钩虫绦虫，每3月一次", tags:["驱虫","必买","每季度"] },
+  { id:2, emoji:"💧", name:"体外驱虫滴剂", en:"Flea & Tick Spot-On", price:"¥68-198", for:"general-med", desc:"驱杀跳蚤蜱虫，每月一管", tags:["驱虫","每月","夏季必备"] },
+  { id:3, emoji:"💉", name:"犬五联疫苗", en:"Canine DHPPiL Vaccine", price:"¥120-280", for:"dog-med", desc:"预防犬瘟细小肝炎等，每年加强", tags:["疫苗","幼犬必打","每年一次"] },
+  { id:4, emoji:"💉", name:"猫三联疫苗", en:"Feline FVRCP Vaccine", price:"¥120-260", for:"cat-med", desc:"预防猫瘟疱疹杯状病毒，每年加强", tags:["疫苗","幼猫必打","每年一次"] },
+  { id:5, emoji:"🧴", name:"宠物益生菌", en:"Pet Probiotics", price:"¥55-138", for:"general-med", desc:"调理肠胃，改善软便拉稀", tags:["肠胃","益生菌","日常调理"] },
+  { id:6, emoji:"🩹", name:"耳螨滴液", en:"Ear Mite Drops", price:"¥35-88", for:"general-med", desc:"治疗耳螨耳炎，清洁耳道", tags:["耳部","耳螨","日常护理"] },
+  { id:7, emoji:"💊", name:"关节宝/软骨素", en:"Joint Supplements", price:"¥88-256", for:"dog-med", desc:"葡萄糖胺软骨素，保护关节", tags:["关节","大型犬","老年犬"] },
+  { id:8, emoji:"🧪", name:"化毛膏", en:"Hairball Remedy Paste", price:"¥38-98", for:"cat-med", desc:"帮助排出毛球，防止毛球症", tags:["毛球","长毛猫必备","每周"] },
+  { id:9, emoji:"💊", name:"赖氨酸补充剂", en:"L-Lysine Supplement", price:"¥58-148", for:"cat-med", desc:"预防猫鼻支，增强抵抗力", tags:["鼻支","免疫","幼猫"] },
+  { id:10, emoji:"🧴", name:"皮肤止痒喷雾", en:"Anti-Itch Skin Spray", price:"¥42-96", for:"general-med", desc:"缓解皮肤瘙痒湿疹，杀菌消炎", tags:["皮肤","止痒","过敏季"] },
+  { id:11, emoji:"🦷", name:"宠物牙膏套装", en:"Pet Toothpaste Kit", price:"¥38-88", for:"general-med", desc:"可食用牙膏+指套刷，口腔护理", tags:["口腔","洁齿","每周护理"] },
+  { id:12, emoji:"💊", name:"复合维生素片", en:"Multivitamin Chews", price:"¥55-138", for:"general-med", desc:"全面补充维生素矿物质", tags:["维生素","综合营养","日常"] },
+];
+
+// ── Render ──
+function renderCards(data, containerId, bgClass) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = data.map(item => `
+    <div class="card" data-category="${item.size || item.coat || item.for || 'all'}">
+      <div class="card-img ${bgClass}">
+        <span>${item.emoji}</span>
+        <span class="card-badge">${item.price.includes('¥') ? item.price : '¥'+item.price}</span>
+      </div>
+      <div class="card-body">
+        <h3>${item.name}</h3>
+        <div class="breed-en">${item.en}</div>
+        ${item.price.includes('¥')
+          ? '' : '<div class="price">¥' + item.price + ' <small>参考价</small></div>'}
+        <div style="font-size:0.88rem;color:#8B6F5E;margin-bottom:6px;">${item.desc}</div>
+        <div class="tags">
+          ${item.tags.map(t => `<span class="tag${item.for && item.for.includes('both') ? ' green' : ''}">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderCards(dogs,  'dog-grid',  'dog-bg');
+renderCards(cats,  'cat-grid',  'cat-bg');
+renderCards(snacks,'snack-grid','snack-bg');
+renderCards(meds,  'med-grid',  'med-bg');
+
+// ── Filter ──
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const group = this.dataset.group;
+    // update active
+    document.querySelectorAll(`.filter-tab[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+
+    const filter = this.dataset.filter;
+    const gridId = { dog:'dog-grid', cat:'cat-grid', snack:'snack-grid', med:'med-grid' }[group];
+    const cards = document.querySelectorAll(`#${gridId} .card`);
+
+    cards.forEach(card => {
+      if (filter === 'all' || card.dataset.category === filter) {
+        card.style.display = '';
+        card.style.animation = 'fadeIn 0.35s ease';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ── Nav highlight on scroll ──
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 120;
+  let current = '';
+  document.querySelectorAll('section[id]').forEach(sec => {
+    if (sec.offsetTop <= scrollY && sec.offsetTop + sec.offsetHeight > scrollY) {
+      current = sec.id;
+    }
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+
+<style>
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+ window.difyChatbotConfig = {
+  token: '0P6ajCPxNeiK3MEw',
+  baseUrl: 'http://100.88.110.63',
+  inputs: {
+    // You can define the inputs from the Start node here
+    // key is the variable name
+    // e.g.
+    // name: "NAME"
+  },
+  systemVariables: {
+    // user_id: 'YOU CAN DEFINE USER ID HERE',
+    // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+  },
+  userVariables: {
+    // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+    // name: 'YOU CAN DEFINE USER NAME HERE',
+  },
+ }
+</script>
+<script
+ src="http://100.88.110.63/embed.min.js"
+ id="0P6ajCPxNeiK3MEw"
+ defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important;
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important;
+    height: 40rem !important;
+  }
+</style>
+
+<script>
+ window.difyChatbotConfig = {
+  token: '0P6ajCPxNeiK3MEw',
+  baseUrl: 'http://100.88.110.63',
+  inputs: {
+    // You can define the inputs from the Start node here
+    // key is the variable name
+    // e.g.
+    // name: "NAME"
+  },
+  systemVariables: {
+    // user_id: 'YOU CAN DEFINE USER ID HERE',
+    // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+  },
+  userVariables: {
+    // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+    // name: 'YOU CAN DEFINE USER NAME HERE',
+  },
+ }
+</script>
+<script
+ src="http://100.88.110.63/embed.min.js"
+ id="0P6ajCPxNeiK3MEw"
+ defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important;
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important;
+    height: 40rem !important;
+  }
+</style>
+<script>
+ window.difyChatbotConfig = {
+  token: 'B5LiKlXfkRHy7Wk9',
+  baseUrl: 'http://localhost',
+  inputs: {
+    // You can define the inputs from the Start node here
+    // key is the variable name
+    // e.g.
+    // name: "NAME"
+  },
+  systemVariables: {
+    // user_id: 'YOU CAN DEFINE USER ID HERE',
+    // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+  },
+  userVariables: {
+    // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+    // name: 'YOU CAN DEFINE USER NAME HERE',
+  },
+ }
+</script>
+<script
+ src="http://localhost/embed.min.js"
+ id="B5LiKlXfkRHy7Wk9"
+ defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important;
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important;
+    height: 40rem !important;
+  }
+</style>
+<iframe
+ src="http://localhost/chatbot/B5LiKlXfkRHy7Wk9"
+ style="width: 100%; height: 100%; min-height: 700px"
+ frameborder="0"
+ allow="microphone">
+</iframe>
+</body>
+</html>
